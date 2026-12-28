@@ -7706,7 +7706,7 @@ do
     function FA:Hit(targets)
         local attack, hit = net("RegisterAttack"), net("RegisterHit")
         if not (attack and hit and targets[1]) then return end
-        attack:FireServer(0.4)
+        attack:FireServer()
         hit:FireServer(targets[1][2], targets, nil, self:Token(hit))
     end
 
@@ -10258,16 +10258,6 @@ do
             ask("ChristmasSanta", "Restock")
             self:Santa(true)
             self.ChimneyAt = os.clock() + 5
-            return true
-        end
-        -- musuh yang muncul di luar rumah: lawan dulu, baru lanjut antar
-        local foe = nearestMob(80, function(mob)
-            return mob:GetAttribute("Armored") ~= true and mob:GetAttribute("Dead") ~= true
-        end)
-        if foe then
-            self.Status = "Fighting " .. foe.Name
-            self:Aim(foe)
-            self:Fly(foe.HumanoidRootPart.Position + Vector3.new(0, 10, 0))
             return true
         end
         local mouth, best = nil, 1e9
